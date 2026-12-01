@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CtaBand, PageHero, SectionHead } from "./PageHero";
 import { JobBoard, TeamFilterLink, type JobCard } from "./JobBoard";
-import { isAcceptingApplications, postedLabel, teams, type Job } from "@/content/jobs";
+import { INTERNSHIP_DURATION, INTERNSHIP_FEE, isAcceptingApplications, postedLabel, teams, type Job } from "@/content/jobs";
 import { perks } from "@/content/job-profiles";
 import { site } from "@/lib/site";
 
@@ -30,6 +30,7 @@ export function CareersListing({ jobs, initialTeam = "All", internships = false 
     experience: j.experience,
     skills: j.skills,
     hiringNow: j.hiringNow,
+    fee: j.fee,
     open: isAcceptingApplications(j),
     posted: postedLabel(j.postedOn),
   }));
@@ -44,7 +45,7 @@ export function CareersListing({ jobs, initialTeam = "All", internships = false 
         title={internships ? "Start your career on real projects." : "Build what's next, with a team that cares about craft."}
         intro={
           internships
-            ? "Our internships are for students and freshers who want hands-on experience with real client work, with a mentor reviewing your progress."
+            ? `Paid internship programs for students and freshers: ${INTERNSHIP_DURATION} of hands-on work on real projects, with a mentor reviewing your progress. One-time program fee: ${INTERNSHIP_FEE}.`
             : "We're a remote-first team in Pune building websites, web apps and software for growing businesses. Find a role where your work ships to real users and you keep learning."
         }
         crumbs={internships ? [{ label: "Careers", href: "/careers" }, { label: "Internships" }] : [{ label: "Careers" }]}

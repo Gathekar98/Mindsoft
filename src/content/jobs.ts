@@ -49,6 +49,7 @@ export interface Job {
   postedOn: string; // YYYY-MM-DD
   closesOn?: string; // YYYY-MM-DD — applications stop after this date
   hiringNow?: boolean; // shows a "Hiring now" badge
+  fee?: string; // program fee paid by the intern, e.g. "₹2,000" (internships only)
   summary: string;
   about: string;
   skills: string[];
@@ -77,6 +78,10 @@ interface Overrides {
 }
 
 const DEFAULT_POSTED = "2026-11-24";
+
+/** Every internship: duration and the one-time program fee paid by the intern. */
+export const INTERNSHIP_DURATION = "5–6 months";
+export const INTERNSHIP_FEE = "₹2,000";
 
 const defaultExperience: Record<LevelKey, string> = {
   intern: "Students & freshers",
@@ -120,7 +125,8 @@ function role(title: string, team: Team, profileKey: ProfileKey, level: LevelKey
     status: o.status ?? "open",
     level,
     experience,
-    employmentType: o.employmentType ?? (internship ? "Internship · 3–6 months" : "Full-time"),
+    employmentType: o.employmentType ?? (internship ? `Internship · ${INTERNSHIP_DURATION}` : "Full-time"),
+    fee: internship ? INTERNSHIP_FEE : undefined,
     workMode: "Remote",
     location: "Anywhere in India",
     openings: o.openings ?? 1,
@@ -257,7 +263,6 @@ const roleList: Job[] = [
   role("React.js Developer Intern", "Internships", "react", "intern", { slug: "react-js-developer-intern" }),
   role("Python Developer Intern", "Internships", "python", "intern", { slug: "python-developer-intern" }),
   role("Full Stack Web Development Intern", "Internships", "mern", "intern", {
-    employmentType: "Internship · 1–3 months",
     summary: "Build complete web features, from a React interface to a Node.js API and database, on real client work.",
     skills: ["HTML & CSS", "JavaScript", "React", "Node.js", "MongoDB / SQL"],
     do: [
@@ -270,7 +275,6 @@ const roleList: Job[] = [
     nice: ["A deployed personal project", "Familiarity with Git and GitHub"],
   }),
   role("Data Science & Machine Learning Intern", "Internships", "aiml", "intern", {
-    employmentType: "Internship · 1–3 months",
     summary: "Turn real business data into insights and simple machine-learning models, with a mentor guiding each step.",
     skills: ["Python", "Pandas", "SQL", "scikit-learn", "Data visualisation"],
     do: [
@@ -283,7 +287,6 @@ const roleList: Job[] = [
     nice: ["A Kaggle or academic data project", "Exposure to Jupyter notebooks"],
   }),
   role("Java Backend & API Development Intern", "Internships", "java", "intern", {
-    employmentType: "Internship · 2–3 months",
     summary: "Learn to build reliable backend services with Java and Spring Boot, from API design to database.",
     skills: ["Core Java", "Spring Boot", "REST APIs", "SQL", "Git"],
     do: [
@@ -296,7 +299,6 @@ const roleList: Job[] = [
     nice: ["A Java project on GitHub", "Familiarity with Postman or similar tools"],
   }),
   role("Mobile App Development Intern", "Internships", "reactNative", "intern", {
-    employmentType: "Internship · 2–3 months",
     summary: "Help build cross-platform mobile apps with React Native, from first screen to a working release build.",
     skills: ["React Native", "JavaScript", "Expo", "REST APIs", "Git"],
     do: [
@@ -309,7 +311,6 @@ const roleList: Job[] = [
     nice: ["A small app you've built, even a practice one", "Interest in mobile UI design"],
   }),
   role("UI/UX Design Intern", "Internships", "ux", "intern", {
-    employmentType: "Internship · 1–2 months",
     summary: "Design clear, usable screens for websites and apps, from research and wireframes to polished Figma prototypes.",
     skills: ["Figma", "Wireframing", "Prototyping", "User research", "Design systems"],
     do: [
@@ -322,7 +323,6 @@ const roleList: Job[] = [
     nice: ["Understanding of accessibility basics", "Interest in how designs are built in code"],
   }),
   role("Cloud Computing & AWS Intern", "Internships", "cloud", "intern", {
-    employmentType: "Internship · 2–3 months",
     summary: "Learn how real applications are hosted on AWS, from compute and storage to access control and monitoring.",
     skills: ["AWS", "Linux", "Networking basics", "IAM", "Monitoring"],
     do: [
@@ -335,7 +335,6 @@ const roleList: Job[] = [
     nice: ["An AWS free-tier project", "Progress towards an AWS Cloud Practitioner certificate"],
   }),
   role("DevOps & Cloud Engineering Intern", "Internships", "devops", "intern", {
-    employmentType: "Internship · 2–3 months",
     summary: "Automate how software is built, tested and shipped, using Git, Docker and CI/CD pipelines.",
     skills: ["Linux", "Git", "Docker", "CI/CD", "Shell scripting"],
     do: [
@@ -348,7 +347,6 @@ const roleList: Job[] = [
     nice: ["A project using Docker", "Exposure to GitHub Actions or similar tools"],
   }),
   role("Cybersecurity & Ethical Hacking Intern", "Internships", "qaSecurity", "intern", {
-    employmentType: "Internship · 2–3 months",
     summary: "Build practical security skills by testing our own applications responsibly and helping fix what you find.",
     skills: ["Networking", "Linux", "OWASP Top 10", "Burp Suite", "Web security"],
     do: [
@@ -361,7 +359,6 @@ const roleList: Job[] = [
     nice: ["CTF or lab experience (TryHackMe, Hack The Box)", "Familiarity with Burp Suite or OWASP ZAP"],
   }),
   role("Digital Marketing Intern", "Internships", "marcom", "intern", {
-    employmentType: "Internship · 1–2 months",
     summary: "Help grow Mindsoft's online presence through content, social media, SEO and simple campaigns.",
     skills: ["Social media", "SEO basics", "Content writing", "Canva", "Google Analytics"],
     do: [

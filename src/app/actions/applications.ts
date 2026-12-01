@@ -86,6 +86,7 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
           grid([
             ["Role", job.title],
             ["Team", job.team],
+            ...(job.fee ? ([["Program", `Paid internship · ${job.fee} fee`]] as [string, string][]) : []),
             ["Experience", d.experience],
             ["Notice period", d.noticePeriod],
             ["Current city", d.location],
@@ -148,6 +149,12 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
             ["Role", job.title],
             ["Team", job.team],
             ["Work mode", job.workMode],
+            ...(job.fee
+              ? ([
+                  ["Duration", job.employmentType.replace("Internship · ", "")],
+                  ["Program fee", `${job.fee} (one-time)`],
+                ] as [string, string][])
+              : []),
             ["Experience", d.experience],
             ["Notice period", d.noticePeriod],
             ["Résumé", resume.original],

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CheckIcon } from "@/components/site/PageHero";
+import { PaidTag } from "@/components/site/PaidTag";
 import { ShareButton } from "@/components/site/ShareButton";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { getPublicJob, isAcceptingApplications, listPublicJobs, postedLabel } from "@/content/jobs";
@@ -78,6 +79,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                 <span className="h-1.5 w-1.5 animate-ping-soft rounded-full bg-mint" /> Hiring now
               </span>
             )}
+            {job.fee && <PaidTag fee={job.fee} className="!px-3" />}
             {!open && <span className="rounded-full bg-[#F1F2F6] px-3 py-1 text-xs font-bold text-muted">Closed</span>}
           </div>
           <h1 className="max-w-[860px] animate-rise font-display text-[34px] leading-[1.1] font-extrabold tracking-[-0.02em] sm:text-[48px]">{job.title}</h1>
@@ -151,6 +153,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                 ["Location", job.location],
                 ["Work mode", job.workMode],
                 ["Type", job.employmentType],
+                ...(job.fee ? [["Program fee", `${job.fee} (one-time)`]] : []),
                 ["Experience", job.experience],
                 ["Openings", String(job.openings)],
                 ["Posted", formatDate(job.postedOn)],
@@ -193,6 +196,14 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <h2 className="font-display text-[30px] leading-tight font-extrabold">Apply for {job.title}</h2>
             <p className="text-slate">{job.employmentType} · {job.workMode} · {job.location} · {postedLabel(job.postedOn)}</p>
           </div>
+          {job.fee && (
+            <div className="flex items-start gap-3 rounded-[18px] border border-[#F5D58A] bg-[#FFF6DD] p-5 text-[#5C3D00]">
+              <PaidTag fee={job.fee} className="flex-none bg-white" />
+              <p className="text-sm leading-relaxed">
+                This is a paid internship program. A one-time fee of <strong>{job.fee}</strong> applies for the full {job.employmentType.replace("Internship · ", "")}, including mentoring and reviews of your project work.
+              </p>
+            </div>
+          )}
           {open ? (
             <ApplicationForm jobSlug={job.slug} jobTitle={job.title} />
           ) : (

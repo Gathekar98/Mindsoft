@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { PaidTag } from "./PaidTag";
 
 /** URL-safe key for a team, used in links like /careers#roles-internships. */
 export function teamKey(team: string) {
@@ -42,6 +43,7 @@ export interface JobCard {
   experience: string;
   skills: string[];
   hiringNow?: boolean;
+  fee?: string;
   open: boolean;
   posted: string;
 }
@@ -156,6 +158,7 @@ export function JobBoard({ jobs, teams, initialTeam = "All" }: { jobs: JobCard[]
                     <span className="h-1.5 w-1.5 rounded-full bg-mint" /> Hiring now
                   </span>
                 )}
+                {j.fee && <PaidTag fee={j.fee} />}
                 {!j.open && <span className="rounded-full bg-[#F1F2F6] px-2.5 py-1 text-xs font-bold text-muted">Closed</span>}
               </div>
               <h3 className="font-display text-xl leading-snug font-bold">

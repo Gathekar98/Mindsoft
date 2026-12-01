@@ -260,8 +260,32 @@ const roleList: Job[] = [
   role("Pricing Analyst (FP&A)", "Operations", "pricing", "specialist", { slug: "pricing-analyst", experience: "3–4 years" }),
 
   // Internships
-  role("React.js Developer Intern", "Internships", "react", "intern", { slug: "react-js-developer-intern" }),
-  role("Python Developer Intern", "Internships", "python", "intern", { slug: "python-developer-intern" }),
+  role("React.js Developer Intern", "Internships", "react", "intern", {
+    slug: "react-js-developer-intern",
+    summary: "Build website and app interfaces with React and Next.js on real projects, with a mentor reviewing your work.",
+    skills: ["HTML & CSS", "JavaScript", "React", "Next.js", "Git"],
+    do: [
+      "Build responsive pages and reusable React components",
+      "Turn Figma designs into working screens",
+      "Connect screens to APIs and handle loading and errors",
+      "Fix UI bugs found in testing and reviews",
+    ],
+    need: ["Basic HTML, CSS and JavaScript", "Some hands-on practice with React (courses or personal projects count)", "Understanding of how websites work (pages, APIs, browsers)"],
+    nice: ["A deployed personal project", "Familiarity with Git and GitHub", "Some exposure to TypeScript or Next.js"],
+  }),
+  role("Python Developer Intern", "Internships", "python", "intern", {
+    slug: "python-developer-intern",
+    summary: "Build backend features and automation scripts with Python on real projects, with a mentor reviewing your work.",
+    skills: ["Python", "Django / FastAPI", "SQL", "REST APIs", "Git"],
+    do: [
+      "Build simple REST APIs with Django or FastAPI",
+      "Write scripts that automate routine tasks",
+      "Write SQL queries and work with databases",
+      "Test and fix the code you write",
+    ],
+    need: ["Python fundamentals", "Basic SQL", "Willingness to learn Django or FastAPI"],
+    nice: ["A Python project on GitHub", "Familiarity with Git", "Some exposure to Django, Flask or FastAPI"],
+  }),
   role("Full Stack Web Development Intern", "Internships", "mern", "intern", {
     summary: "Build complete web features, from a React interface to a Node.js API and database, on real client work.",
     skills: ["HTML & CSS", "JavaScript", "React", "Node.js", "MongoDB / SQL"],

@@ -21,6 +21,15 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
   }
   const keep = { ...raw, consent: "" };
 
+  // Internships don't ask about experience, notice period, current job or salary.
+  const isInternship = getPublicJob(raw.jobSlug ?? "")?.kind === "internship";
+  if (isInternship) {
+    raw.experience = "Fresher";
+    raw.noticePeriod = "Immediately";
+    delete raw.currentCompany;
+    delete raw.expectedSalary;
+  }
+
   if (formData.get("website")) return { status: "success", message: "Application received." };
 
   const HOUR = 60 * 60 * 1000;
@@ -78,7 +87,9 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
       subject: `New application: ${job.title} — ${d.fullName}`,
       attachments: [{ name: attachmentName, content: resume.buf }],
       html: emailShell({
-        preheader: `${d.fullName} applied for ${job.title} · ${d.experience} · notice ${d.noticePeriod}`,
+        preheader: isInternship
+          ? `${d.fullName} applied for ${job.title} · ${d.education}`
+          : `${d.fullName} applied for ${job.title} · ${d.experience} · notice ${d.noticePeriod}`,
         eyebrow: "New application",
         title: `${d.fullName} applied for ${job.title}`,
         footerNote: "Sent from the careers page",
@@ -87,8 +98,12 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
             ["Role", job.title],
             ["Team", job.team],
             ...(job.fee ? ([["Program", `Paid internship · ${job.fee} fee`]] as [string, string][]) : []),
-            ["Experience", d.experience],
-            ["Notice period", d.noticePeriod],
+            ...(isInternship
+              ? ([["Education", d.education]] as [string, string][])
+              : ([
+                  ["Experience", d.experience],
+                  ["Notice period", d.noticePeriod],
+                ] as [string, string][])),
             ["Current city", d.location],
             ["Résumé", `${attachmentName} (attached)`],
           ]) +
@@ -155,8 +170,12 @@ export async function submitApplication(_prev: FormState, formData: FormData): P
                   ["Program fee", `${job.fee} (one-time)`],
                 ] as [string, string][])
               : []),
-            ["Experience", d.experience],
-            ["Notice period", d.noticePeriod],
+            ...(isInternship
+              ? []
+              : ([
+                  ["Experience", d.experience],
+                  ["Notice period", d.noticePeriod],
+                ] as [string, string][])),
             ["Résumé", resume.original],
           ]) +
           section("What happens next") +

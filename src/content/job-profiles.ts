@@ -836,7 +836,7 @@ export type ProfileKey = keyof typeof profiles;
 /** Extra duties and requirements added by seniority. */
 export const levels = {
   intern: {
-    do: ["Work on real features with guidance from a mentor", "Learn code reviews, Git workflows and testing", "Document what you build"],
+    do: ["Work on real projects with guidance from a mentor", "Get regular feedback on your work and improve with each review", "Document what you work on"],
     need: ["Pursuing or recently completed a relevant degree or diploma", "At least one personal or academic project to show", "Eagerness to learn and ask questions"],
   },
   fresher: {

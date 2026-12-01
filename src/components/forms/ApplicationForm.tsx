@@ -8,7 +8,7 @@ import { experienceOptions, noticeOptions, type FormState } from "@/lib/validati
 const initial: FormState = { status: "idle" };
 const MAX = 4 * 1024 * 1024;
 
-export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTitle: string }) {
+export function ApplicationForm({ jobSlug, jobTitle, internship = false }: { jobSlug: string; jobTitle: string; internship?: boolean }) {
   const [state, action, pending] = useActionState(submitApplication, initial);
   const [fileError, setFileError] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -107,12 +107,16 @@ export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTit
       </fieldset>
 
       <fieldset className="grid gap-5 sm:grid-cols-2">
-        <legend className="mb-4 font-display text-lg font-bold">Experience</legend>
-        {select("experience", "Total experience", experienceOptions)}
-        {select("noticePeriod", "Notice period", noticeOptions)}
-        {field("currentCompany", "Current role / company", { optional: true, placeholder: "e.g. Frontend Developer at Acme" })}
-        {field("expectedSalary", "Expected salary", { optional: true, placeholder: "e.g. ₹6 LPA" })}
-        {field("education", "Highest qualification", { placeholder: "e.g. B.E. Computer Engineering, 2025" })}
+        <legend className="mb-4 font-display text-lg font-bold">{internship ? "Education & skills" : "Experience"}</legend>
+        {!internship && (
+          <>
+            {select("experience", "Total experience", experienceOptions)}
+            {select("noticePeriod", "Notice period", noticeOptions)}
+            {field("currentCompany", "Current role / company", { optional: true, placeholder: "e.g. Frontend Developer at Acme" })}
+            {field("expectedSalary", "Expected salary", { optional: true, placeholder: "e.g. ₹6 LPA" })}
+          </>
+        )}
+        {field("education", internship ? "College / course and year" : "Highest qualification", { placeholder: internship ? "e.g. B.Sc. Computer Science, 3rd year" : "e.g. B.E. Computer Engineering, 2025" })}
         {field("skills", "Key skills", { placeholder: "e.g. React, TypeScript, Next.js" })}
       </fieldset>
 
@@ -154,7 +158,7 @@ export function ApplicationForm({ jobSlug, jobTitle }: { jobSlug: string; jobTit
           />
           {(fileError || err.resume) && <p id={id("resume-e")} className="field-error">{fileError ?? err.resume}</p>}
         </div>
-        {field("coverLetter", "Why are you a good fit?", { optional: true, area: true, full: true, placeholder: `Tell us why the ${jobTitle} role interests you and about a project you're proud of.` })}
+        {field("coverLetter", "Why are you a good fit?", { optional: true, area: true, full: true, placeholder: internship ? `Tell us why the ${jobTitle} internship interests you and about a project you've worked on.` : `Tell us why the ${jobTitle} role interests you and about a project you're proud of.` })}
       </fieldset>
 
       <div className="flex flex-col gap-1">

@@ -155,7 +155,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
                 ["Type", job.employmentType],
                 ...(job.fee ? [["Program fee", `${job.fee} (one-time)`]] : []),
                 ["Experience", job.experience],
-                ["Openings", String(job.openings)],
+                ...(job.kind === "internship" ? [] : [["Openings", String(job.openings)]]),
                 ["Posted", formatDate(job.postedOn)],
                 ...(job.closesOn ? [["Apply by", formatDate(job.closesOn)]] : []),
               ].map(([k, v]) => (
@@ -200,12 +200,12 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
             <div className="flex items-start gap-3 rounded-[18px] border border-[#F5D58A] bg-[#FFF6DD] p-5 text-[#5C3D00]">
               <PaidTag fee={job.fee} className="flex-none bg-white" />
               <p className="text-sm leading-relaxed">
-                This is a paid internship program. A one-time fee of <strong>{job.fee}</strong> applies for the full {job.employmentType.replace("Internship · ", "")}, including mentoring and reviews of your project work.
+                This is a paid internship program. A one-time fee of <strong>{job.fee}</strong> applies for the full {job.employmentType.replace("Internship · ", "")}.
               </p>
             </div>
           )}
           {open ? (
-            <ApplicationForm jobSlug={job.slug} jobTitle={job.title} />
+            <ApplicationForm jobSlug={job.slug} jobTitle={job.title} internship={job.kind === "internship"} />
           ) : (
             <div className="rounded-[24px] border border-line bg-white p-10 text-center">
               <h3 className="font-display text-2xl font-extrabold">This position is closed</h3>
@@ -216,7 +216,8 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
         </div>
       </section>
 
-      {open && (
+      {/* Google's job listings don't allow roles that charge a fee, so paid internships are not marked as job postings. */}
+      {open && !job.fee && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

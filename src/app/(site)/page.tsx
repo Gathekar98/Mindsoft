@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { RotatingWord } from "@/components/site/RotatingWord";
-import { DeviceArt, GlobeRing, WorkspaceArt } from "@/components/site/Art";
+import { GlobeRing, WorkspaceArt } from "@/components/site/Art";
+import { WorkSamples } from "@/components/site/WorkSamples";
 import { Faq } from "@/components/site/Faq";
 import { ImageCard } from "@/components/site/ImageCard";
 import { LeadForm } from "@/components/forms/LeadForm";
@@ -272,24 +273,10 @@ export default function HomePage() {
               <h2 className="h-section">What we build</h2>
               <p className="text-on-dark">Client case studies will appear here once projects are approved for sharing. These are the kinds of products we deliver.</p>
             </div>
-            <Link href="/work" className="font-semibold text-aqua">View work →</Link>
+            <Link href="/work" className="font-semibold text-aqua">See all 6 project types →</Link>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              { v: "store" as const, bg: "bg-[linear-gradient(135deg,#127FA6,#3EC0D5)]", tag: "E-commerce", t: "Online stores with payments and inventory", href: "/services/ecommerce-development" },
-              { v: "app" as const, bg: "bg-[linear-gradient(135deg,#FF8A5B,#FFC857)]", tag: "CRM / ERP · Web app", t: "Internal tools that replace spreadsheets", href: "/services/crm-erp-solutions" },
-              { v: "corporate" as const, bg: "bg-[linear-gradient(135deg,#1AA67A,#7FE3F0)]", tag: "Corporate website", t: "Fast, responsive sites that win enquiries", href: "/services/corporate-website-development" },
-            ].map((p) => (
-              <Link key={p.v} href={p.href} className="card-lift reveal flex flex-col overflow-hidden rounded-[22px] bg-navy-2">
-                <div className={`flex h-[230px] items-end justify-center ${p.bg}`}>
-                  <DeviceArt variant={p.v} />
-                </div>
-                <div className="flex flex-col gap-2 p-6">
-                  <span className="text-[13px] font-semibold tracking-wide text-aqua uppercase">{p.tag} · Sample project type</span>
-                  <h3 className="font-display text-xl font-bold">{p.t}</h3>
-                </div>
-              </Link>
-            ))}
+          <div className="text-ink">
+            <WorkSamples limit={3} className="grid gap-7 md:grid-cols-2 lg:grid-cols-3" />
           </div>
         </div>
       </section>

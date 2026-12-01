@@ -326,10 +326,10 @@ const Check = () => (
   </svg>
 );
 
-export function WorkSamples() {
+export function WorkSamples({ limit, className = "grid gap-7 md:grid-cols-2 xl:grid-cols-3" }: { limit?: number; className?: string } = {}) {
   return (
-    <ul className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
-      {samples.map((s) => {
+    <ul className={className}>
+      {samples.slice(0, limit).map((s) => {
         const Preview = mocks[s.mock];
         return (
           <li key={s.mock} className="reveal">

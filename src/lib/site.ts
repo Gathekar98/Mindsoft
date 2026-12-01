@@ -25,7 +25,7 @@ export const site = {
   url: resolveSiteUrl(),
   location: "Pune, Maharashtra, India",
   // --- Contact details ---
-  email: "ashwinigathekar2704@gmail.com",
+  email: "contact@mindsofttechsolution.com",
   phone: "+91 98343 87807",
   whatsapp: "919834387807", // digits only with country code, e.g. "919800000000". Empty hides WhatsApp links.
   bookingUrl: "", // e.g. a Calendly link. Empty sends visitors to /quote instead.

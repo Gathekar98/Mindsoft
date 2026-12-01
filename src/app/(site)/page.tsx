@@ -133,34 +133,78 @@ export default function HomePage() {
 
       {/* ---------------- EXTENDED TEAM ---------------- */}
       <section className="container-ms flex flex-col gap-10 py-24">
-        <div className="reveal flex max-w-[700px] flex-col gap-3">
-          <p className="eyebrow">Beyond the launch</p>
-          <h2 className="h-section">Your extended tech team, month after month.</h2>
+        <div className="reveal flex flex-wrap items-end justify-between gap-6">
+          <div className="flex max-w-[700px] flex-col gap-3">
+            <p className="eyebrow">Beyond the launch</p>
+            <h2 className="h-section">Your extended tech team, month after month.</h2>
+            <p className="text-base text-slate">
+              Going live is the start, not the end. Keep your website or app looked after with a monthly care plan, or add a developer who works as part of your team.
+            </p>
+          </div>
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
-          <div className="card-lift reveal relative flex flex-col gap-5 overflow-hidden rounded-[26px] bg-navy p-8 text-white sm:p-9">
+          {/* Maintenance & support */}
+          <div className="card-lift reveal relative flex flex-col gap-6 overflow-hidden rounded-[26px] bg-navy p-8 text-white sm:p-9">
             <div aria-hidden="true" className="absolute -top-16 -right-16 h-60 w-60 animate-drift rounded-full bg-[radial-gradient(circle,rgba(62,192,213,0.45),transparent_70%)]" />
-            <span className="relative self-start rounded-full bg-[#1E2A5C] px-3 py-1.5 text-[13px] font-semibold text-aqua">Maintenance &amp; Support</span>
-            <h3 className="relative font-display text-[26px] leading-tight font-extrabold">Keep your website or app secure, updated and improving.</h3>
-            <ul className="relative grid gap-2.5 text-sm text-on-dark sm:grid-cols-2">
-              {["Updates & security patches", "Daily backups", "Uptime monitoring", "Small changes each month", "Speed & SEO checks", "Priority bug fixes"].map((t) => (
-                <li key={t}>✓ {t}</li>
+            <div className="relative flex flex-col gap-3">
+              <span className="self-start rounded-full bg-[#1E2A5C] px-3 py-1.5 text-[13px] font-semibold text-aqua">Maintenance &amp; support</span>
+              <h3 className="font-display text-[26px] leading-tight font-extrabold">Keep your website or app secure, updated and improving.</h3>
+              <p className="text-sm leading-relaxed text-on-dark">A fixed monthly plan instead of surprise bills. We also take over sites built by someone else, starting with an audit.</p>
+            </div>
+            <ul className="relative grid gap-2.5 text-sm sm:grid-cols-2">
+              {["Software & security updates", "Daily backups & uptime monitoring", "Bug fixes", "Monthly hours for changes", "Speed & SEO health checks", "A report every month"].map((t) => (
+                <li key={t} className="flex gap-2 text-on-dark"><TickIcon dark />{t}</li>
               ))}
             </ul>
-            <Link href="/services/website-maintenance-support" className="btn relative mt-auto self-start bg-cyan text-navy hover:bg-aqua">
-              See care plans →
-            </Link>
+            <MiniSteps
+              dark
+              title="How support works"
+              steps={[
+                ["Audit", "We review your site, hosting and code"],
+                ["Stabilise", "Urgent fixes, backups and monitoring set up"],
+                ["Maintain", "Updates, checks and your requested changes"],
+                ["Report", "What was done, hours used and what's next"],
+              ]}
+            />
+            <div className="relative flex flex-col gap-3">
+              <p className="text-xs font-bold tracking-widest text-aqua uppercase">What we look after</p>
+              <ul className="flex flex-wrap gap-2">
+                {["Websites", "Web apps", "Online stores", "CRM / ERP systems", "Hosting & cloud", "Domains & email DNS"].map((t) => (
+                  <li key={t} className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[13px] font-medium text-white">{t}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative mt-auto flex flex-wrap items-center gap-4">
+              <Link href="/services/website-maintenance-support" className="btn bg-cyan text-navy hover:bg-aqua">See care plans →</Link>
+              <Link href="/quote?service=website-maintenance-support" className="text-sm font-semibold text-aqua">Discuss a support plan</Link>
+            </div>
           </div>
-          <div className="card-lift reveal flex flex-col gap-5 rounded-[26px] border border-[#CDEBF6] bg-[linear-gradient(150deg,#E1F6FF,#fff)] p-8 sm:p-9">
-            <div className="relative h-[190px] overflow-hidden rounded-[18px]">
+
+          {/* Dedicated developers */}
+          <div className="card-lift reveal flex flex-col gap-6 rounded-[26px] border border-[#CDEBF6] bg-[linear-gradient(150deg,#E1F6FF,#fff)] p-8 sm:p-9">
+            <div className="relative h-[170px] overflow-hidden rounded-[18px]">
               <Image src="/images/developer-at-work.jpg" alt="A developer writing code on a monitor in a modern office" fill sizes="(max-width:1024px) 100vw, 560px" className="object-cover object-[center_62%]" />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ocean backdrop-blur">Monthly · Remote · Your tools</span>
             </div>
-            <span className="self-start rounded-full border border-[#CDEBF6] bg-white px-3 py-1.5 text-[13px] font-semibold text-ocean">Dedicated developers</span>
-            <h3 className="font-display text-[26px] leading-tight font-extrabold">Add a React or Python developer to your team.</h3>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              <DevChip gradient="from-ocean to-cyan" title="React.js / Next.js" sub="Frontend, dashboards, web apps" />
-              <DevChip gradient="from-coral to-[#FFC857]" title="Python" sub="APIs, backends, automation" />
+            <div className="flex flex-col gap-3">
+              <span className="self-start rounded-full border border-[#CDEBF6] bg-white px-3 py-1.5 text-[13px] font-semibold text-ocean">Dedicated developers</span>
+              <h3 className="font-display text-[26px] leading-tight font-extrabold">Add a React or Python developer to your team.</h3>
+              <p className="text-sm leading-relaxed text-slate">Extra hands for your roadmap, on a monthly basis. They work in your repository and join your stand-ups.</p>
             </div>
+            <div className="grid gap-2.5 sm:grid-cols-3">
+              <DevChip gradient="from-ocean to-cyan" title="React / Next.js" sub="Frontends, dashboards" />
+              <DevChip gradient="from-coral to-[#FFC857]" title="Python" sub="APIs, automation" />
+              <DevChip gradient="from-mint to-[#7FE3F0]" title="Full-stack" sub="End-to-end features" />
+            </div>
+            <MiniSteps
+              title="How it works"
+              steps={[
+                ["Share", "Your stack and what needs building"],
+                ["Agree", "Role, hours and monthly cost in writing"],
+                ["Start", "Developer joins your tools and stand-ups"],
+                ["Review", "Progress check-in every month"],
+              ]}
+            />
             <Link href="/quote?service=full-stack-development" className="btn mt-auto self-start bg-navy text-white hover:bg-navy-2">
               Hire a developer →
             </Link>
@@ -393,12 +437,39 @@ function HeroChip({ className, delay, tint, dark, label, icon, color }: { classN
 
 function DevChip({ gradient, title, sub }: { gradient: string; title: string; sub: string }) {
   return (
-    <div className="flex items-center gap-3 rounded-[14px] bg-white px-3.5 py-3 shadow-[0_8px_20px_rgba(12,18,45,0.06)]">
-      <span className={`h-9 w-9 flex-none rounded-full bg-gradient-to-br ${gradient}`} aria-hidden="true" />
+    <div className="flex items-center gap-3 rounded-[14px] bg-white px-3 py-3 shadow-[0_8px_20px_rgba(12,18,45,0.06)]">
+      <span className={`h-8 w-8 flex-none rounded-full bg-gradient-to-br ${gradient}`} aria-hidden="true" />
       <span className="flex flex-col">
-        <span className="text-[15px] font-semibold">{title}</span>
-        <span className="text-[13px] text-muted">{sub}</span>
+        <span className="text-[14px] font-semibold">{title}</span>
+        <span className="text-[12px] text-muted">{sub}</span>
       </span>
+    </div>
+  );
+}
+
+function TickIcon({ dark = false }: { dark?: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" className="mt-0.5 flex-none">
+      <circle cx="12" cy="12" r="10" fill={dark ? "rgba(62,192,213,0.2)" : "#DDF6EC"} />
+      <path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke={dark ? "#7FE3F0" : "#167A55"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** A compact numbered 4-step strip used inside the "Beyond the launch" cards. */
+function MiniSteps({ title, steps, dark = false }: { title: string; steps: [string, string][]; dark?: boolean }) {
+  return (
+    <div className="relative flex flex-col gap-3">
+      <p className={`text-xs font-bold tracking-widest uppercase ${dark ? "text-aqua" : "text-ocean-text"}`}>{title}</p>
+      <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {steps.map(([t, d], i) => (
+          <li key={t} className={`flex flex-col gap-1.5 rounded-[14px] p-3 ${dark ? "border border-white/12 bg-white/[0.06]" : "border border-[#CDEBF6] bg-white"}`}>
+            <span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-extrabold ${dark ? "bg-cyan text-navy" : "bg-navy text-white"}`}>{i + 1}</span>
+            <span className="text-[14px] font-semibold">{t}</span>
+            <span className={`text-[12px] leading-snug ${dark ? "text-on-dark" : "text-muted"}`}>{d}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
